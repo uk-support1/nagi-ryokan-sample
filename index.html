@@ -38,6 +38,9 @@
     font-feature-settings: "palt";
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    /* 日本語を文節（<wbr>の位置）で改行し、単語の途中で折り返さない */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   a { color: inherit; text-decoration: none; }
   img, video { max-width: 100%; display: block; }
@@ -45,6 +48,8 @@
 
   .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; position: relative; }
   section { position: relative; }
+  /* 背景の大きな英字・客室レールが画面外にはみ出して横スクロールが出ないようにする */
+  .sec { overflow-x: clip; }
 
   ::-webkit-scrollbar { width: 0; height: 0; }
 
@@ -257,6 +262,7 @@
     letter-spacing: 0.06em;
     margin-bottom: 30px;
   }
+  .hero-title .phrase { display: inline-block; white-space: nowrap; }
   .hero-title .char {
     display: inline-block;
     opacity: 0;
@@ -834,15 +840,15 @@
       <span class="line"></span>
     </div>
     <div class="hero-brand-name">凪 -NAGI-</div>
-    <div class="hero-since">山あいの、一軒宿</div>
+    <div class="hero-since">山あいの、<wbr>一軒宿</div>
 
-    <h1 class="hero-title" id="heroTitle">何もしない、を贅沢に。</h1>
+    <h1 class="hero-title" id="heroTitle">何もしない、を<wbr>贅沢に。</h1>
 
     <div class="hero-ornament"></div>
 
     <p class="hero-lede">
-      チェックインは15時。あとは、何も決めない。<br />
-      山の音だけが聞こえる場所で、一日が暮れていきます。
+      チェックインは<wbr>15時。<wbr>あとは、<wbr>何も<wbr>決めない。<br />
+      山の<wbr>音だけが<wbr>聞こえる<wbr>場所で、<wbr>一日が<wbr>暮れていきます。
     </p>
   </div>
 
@@ -855,16 +861,16 @@
   <div class="container">
     <div class="reveal" style="--rd:.05s;"><div class="sec-time">15:00 — 到着</div></div>
     <div class="reveal" style="--rd:.15s;">
-      <h2 class="sec-title">何も、しないでいい。<span class="ornament"></span></h2>
+      <h2 class="sec-title">何も、<wbr>しないでいい。<span class="ornament"></span></h2>
     </div>
     <div class="phil-grid">
       <div class="reveal phil-photo" style="--rd:.20s;">
         <img src="assets/room-garden.jpg" alt="坪庭を眺めながら過ごす、静かな時間" loading="lazy" />
       </div>
       <div class="reveal phil-text" style="--rd:.30s;">
-        <p>玄関をくぐったら、時計を外してください。<br/>ここから先の予定は、何もありません。</p>
-        <p>山の音、川の音、鳥の声。<br/><em>凪</em>という名の通り、ここには波風がありません。</p>
-        <p>何もしないという、いちばん贅沢な過ごし方を。<br/>一日一組だけの宿で、静かにお迎えします。</p>
+        <p>玄関を<wbr>くぐったら、<wbr>時計を<wbr>外してください。<br/>ここから<wbr>先の<wbr>予定は、<wbr>何も<wbr>ありません。</p>
+        <p>山の<wbr>音、<wbr>川の<wbr>音、<wbr>鳥の<wbr>声。<br/><em>凪</em>と<wbr>いう<wbr>名の<wbr>通り、<wbr>ここには<wbr>波風が<wbr>ありません。</p>
+        <p>何もしないと<wbr>いう、<wbr>いちばん贅沢な<wbr>過ごし方を。<br/>一日一組だけの<wbr>宿で、<wbr>静かに<wbr>お迎えします。</p>
       </div>
     </div>
   </div>
@@ -876,7 +882,7 @@
   <div class="container">
     <div class="reveal"><div class="sec-time">16:30 — 部屋</div></div>
     <div class="reveal" style="--rd:.12s;">
-      <h2 class="sec-title">三つの、間。<span class="ornament"></span></h2>
+      <h2 class="sec-title">三つの、<wbr>間。<span class="ornament"></span></h2>
     </div>
   </div>
 
@@ -887,7 +893,7 @@
         <div class="room-num">No. 01</div>
         <div class="room-name-jp">陽の間</div>
         <div class="room-name-en">HI NO MA</div>
-        <p class="room-desc">障子越しに差し込む光だけで、一日の時間がわかる部屋。何も置かない、何もしないための八畳です。</p>
+        <p class="room-desc">障子越しに<wbr>差し込む光だけで、<wbr>一日の<wbr>時間が<wbr>わかる<wbr>部屋。<wbr>何も<wbr>置かない、<wbr>何もしないための<wbr>八畳です。</p>
         <div class="room-price">¥68,000〜 / 1泊2食・2名</div>
       </div>
     </div>
@@ -897,7 +903,7 @@
         <div class="room-num">No. 02</div>
         <div class="room-name-jp">碧の間</div>
         <div class="room-name-en">AO NO MA</div>
-        <p class="room-desc">坪庭を独り占めできる、灯りを落とした静かな間。夜は、ただ庭を眺めるためだけにあります。</p>
+        <p class="room-desc">坪庭を<wbr>独り占めできる、<wbr>灯りを<wbr>落とした<wbr>静かな間。<wbr>夜は、<wbr>ただ庭を<wbr>眺める<wbr>ためだけに<wbr>あります。</p>
         <div class="room-price">¥82,000〜 / 1泊2食・2名</div>
       </div>
     </div>
@@ -907,7 +913,7 @@
         <div class="room-num">No. 03</div>
         <div class="room-name-jp">庭の間</div>
         <div class="room-name-en">NIWA NO MA</div>
-        <p class="room-desc">縁側の先に、四季の庭。時計の針よりゆっくりと、時間が流れていきます。</p>
+        <p class="room-desc">縁側の<wbr>先に、<wbr>四季の<wbr>庭。<wbr>時計の<wbr>針より<wbr>ゆっくりと、<wbr>時間が<wbr>流れていきます。</p>
         <div class="room-price">¥95,000〜 / 1泊2食・2名</div>
       </div>
     </div>
@@ -931,10 +937,10 @@
       </div>
       <div class="reveal feature-body" style="--rd:.25s;">
         <div class="feature-tag">17:30 — Bath</div>
-        <h2 class="feature-title">湯を、独り占め。</h2>
+        <h2 class="feature-title">湯を、<wbr>独り占め。</h2>
         <div class="feature-text">
-          <p>客室ごとに設けた、露天の湯船。</p>
-          <p>誰にも会わず、何も予定せず、ただ湯に浸かる。山の稜線が茜色に染まるまで、ここにいていいのです。</p>
+          <p>客室ごとに<wbr>設けた、<wbr>露天の<wbr>湯船。</p>
+          <p>誰にも<wbr>会わず、<wbr>何も<wbr>予定せず、<wbr>ただ湯に<wbr>浸かる。<wbr>山の<wbr>稜線が<wbr>茜色に<wbr>染まるまで、<wbr>ここに<wbr>いていいのです。</p>
         </div>
       </div>
     </div>
@@ -951,10 +957,10 @@
       </div>
       <div class="reveal feature-body" style="--rd:.25s;">
         <div class="feature-tag">19:00 — Cuisine</div>
-        <h2 class="feature-title">旬を、そのままに。</h2>
+        <h2 class="feature-title">旬を、<wbr>そのままに。</h2>
         <div class="feature-text">
-          <p>里で採れた山の幸、朝獲れの魚介。</p>
-          <p>手を加えすぎない、季節そのものの味わいを。器も、季節ごとに変わります。</p>
+          <p>里で<wbr>採れた<wbr>山の<wbr>幸、<wbr>朝獲れの<wbr>魚介。</p>
+          <p>手を<wbr>加えすぎない、<wbr>季節<wbr>その<wbr>ものの<wbr>味わいを。<wbr>器も、<wbr>季節ごとに<wbr>変わります。</p>
         </div>
       </div>
     </div>
@@ -971,12 +977,12 @@
     <div class="reveal" style="--rd:.15s;"><div class="night-tag">21:00 — Silence</div></div>
     <div class="reveal" style="--rd:.25s;">
       <p class="night-msg">
-        灯りを落とせば、<span class="accent">聞こえてくるもの</span>がある。<br/>
-        虫の声、川の音、自分の息づかい。
+        灯りを<wbr>落とせば、<span class="accent">聞こえてくる<wbr>もの</span>が<wbr>ある。<br/>
+        虫の<wbr>声、<wbr>川の<wbr>音、<wbr>自分の<wbr>息づかい。
       </p>
     </div>
     <div class="reveal" style="--rd:.35s;">
-      <p class="night-sub">何も予定のない夜が、いちばん長く感じられますように。</p>
+      <p class="night-sub">何も<wbr>予定の<wbr>ない<wbr>夜が、<wbr>いちばん長く<wbr>感じられますように。</p>
     </div>
   </div>
 </section>
@@ -988,8 +994,8 @@
     <div class="reveal sun-line" style="--rd:.15s;"></div>
     <div class="reveal" style="--rd:.25s;">
       <p class="morning-msg">
-        目覚まし時計は、置いていません。<br/>
-        鳥の声で目が覚める朝を、どうぞ。
+        目覚まし時計は、<wbr>置いていません。<br/>
+        鳥の<wbr>声で<wbr>目が<wbr>覚める<wbr>朝を、<wbr>どうぞ。
       </p>
     </div>
   </div>
@@ -1001,7 +1007,7 @@
   <div class="container">
     <div class="reveal"><div class="sec-time">Access &amp; Stay</div></div>
     <div class="reveal" style="--rd:.12s;">
-      <h2 class="sec-title">宿までの行き方<span class="ornament"></span></h2>
+      <h2 class="sec-title">宿までの<wbr>行き方<span class="ornament"></span></h2>
     </div>
     <div class="access-grid">
       <div class="reveal access-block" style="--rd:.15s;">
@@ -1009,8 +1015,8 @@
         <div class="access-content">
           〒XXX-XXXX<br/>
           ○○県○○郡○○町 X-X-X<br/><br/>
-          ○○ICより車で40分<br/>
-          最寄駅より送迎あり（要予約）
+          ○○ICより<wbr>車で<wbr>40分<br/>
+          最寄駅より<wbr>送迎あり<wbr>（要予約）
         </div>
       </div>
       <div class="reveal access-block" style="--rd:.30s;">
@@ -1018,8 +1024,8 @@
         <div class="access-content">
           <strong>チェックイン</strong>　15:00<br/>
           <strong>チェックアウト</strong>　11:00<br/><br/>
-          <strong>定員</strong>　一日一組限定（3室）<br/>
-          <span style="font-size:13px;">※ 素泊まりのご用意はございません</span>
+          <strong>定員</strong>　一日一組限定<wbr>（3室）<br/>
+          <span style="font-size:13px;">※ 素泊まりの<wbr>ご用意は<wbr>ございません</span>
         </div>
       </div>
     </div>
@@ -1055,7 +1061,7 @@
   <div class="footer-copy">SAMPLE LP — 凪 -NAGI- (Fictional)</div>
 </footer>
 
-<div class="sample-banner">SAMPLE LP — 架空の宿名によるオリジナル制作デモ</div>
+<div class="sample-banner">SAMPLE LP — 架空の<wbr>宿名に<wbr>よる<wbr>オリジナル制作デモ</div>
 
 <script>
 (function(){
@@ -1072,14 +1078,24 @@
   /* Hero title char split */
   var titleEl = document.getElementById('heroTitle');
   if (titleEl) {
-    var text = titleEl.textContent;
+    /* 文節（<wbr>区切り）ごとにまとめ、文節の途中で改行されないようにする */
+    var phrases = titleEl.innerHTML.split(/<wbr\s*\/?>/i).map(function(h){
+      var t = document.createElement('span'); t.innerHTML = h; return t.textContent;
+    });
     titleEl.textContent = '';
-    Array.prototype.forEach.call(text, function(ch, i){
-      var s = document.createElement('span');
-      s.className = 'char';
-      s.style.animationDelay = (1.7 + i * 0.02) + 's';
-      s.textContent = ch === ' ' ? ' ' : ch;
-      titleEl.appendChild(s);
+    var i = 0;
+    phrases.forEach(function(phrase){
+      var group = document.createElement('span');
+      group.className = 'phrase';
+      Array.prototype.forEach.call(phrase, function(ch){
+        var s = document.createElement('span');
+        s.className = 'char';
+        s.style.animationDelay = (1.7 + i * 0.02) + 's';
+        s.textContent = ch === ' ' ? ' ' : ch;
+        group.appendChild(s);
+        i++;
+      });
+      titleEl.appendChild(group);
     });
   }
 
